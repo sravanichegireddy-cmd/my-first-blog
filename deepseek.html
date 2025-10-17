@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraft - Learn to Code for Beginners</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* Learning Paths */
+        .learning-paths {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .paths-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .path-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .path-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .path-body {
+            padding: 20px;
+        }
+        
+        .path-body ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .path-body li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .path-body li:before {
+            content: "✓";
+            color: var(--success);
+            margin-right: 10px;
+        }
+        
+        /* Code Editor */
+        .code-editor-section {
+            padding: 80px 0;
+        }
+        
+        .editor-container {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .editor-header {
+            background-color: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ccc;
+        }
+        
+        .editor-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .editor-actions button {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .editor-actions button:hover {
+            color: white;
+        }
+        
+        .editor-body {
+            display: flex;
+            height: 400px;
+        }
+        
+        .code-input {
+            flex: 1;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            border: none;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: none;
+            outline: none;
+        }
+        
+        .output {
+            flex: 1;
+            background-color: white;
+            padding: 15px;
+            overflow-y: auto;
+            border-left: 1px solid #444;
+        }
+        
+        /* Resources Section */
+        .resources {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .editor-body {
+                flex-direction: column;
+                height: 600px;
+            }
+            
+            .output {
+                border-left: none;
+                border-top: 1px solid #444;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i>💻</i> CodeCraft
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#paths">Learning Paths</a></li>
+                    <li><a href="#editor">Code Editor</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+                <a href="#" class="btn">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Learn to Code from Scratch</h1>
+            <p>Master programming fundamentals with our interactive tutorials, hands-on exercises, and beginner-friendly projects.</p>
+            <a href="#paths" class="btn">Start Learning Now</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose CodeCraft?</h2>
+                <p>Our platform is designed specifically for beginners with no prior coding experience.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Structured Learning</h3>
+                    <p>Follow our carefully designed curriculum that builds your skills step by step.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <h3>Interactive Code Editor</h3>
+                    <p>Practice coding directly in your browser with instant feedback.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Beginner-Friendly Projects</h3>
+                    <p>Apply your skills to real projects that reinforce what you've learned.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Community Support</h3>
+                    <p>Connect with other learners and get help when you're stuck.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Paths Section -->
+    <section class="learning-paths" id="paths">
+        <div class="container">
+            <div class="section-title">
+                <h2>Choose Your Learning Path</h2>
+                <p>Select a path that matches your interests and career goals.</p>
+            </div>
+            <div class="paths-container">
+                <div class="path-card">
+                    <div class="path-header">
+                        <h3>Web Development</h3>
+                    </div>
+                    <div class="path-body">
+                        <ul>
+                            <li>HTML & CSS Fundamentals</li>
+                            <li>JavaScript Basics</li>
+                            <li>Responsive Design</li>
+                            <li>Simple Web Projects</li>
+                        </ul>
+                        <a href="#" class="btn" style="width: 100%; text-align: center;">Start Path</a>
+                    </div>
+                </div>
+                <div class="path-card">
+                    <div class="path-header">
+                        <h3>Python Programming</h3>
+                    </div>
+                    <div class="path-body">
+                        <ul>
+                            <li>Python Syntax & Basics</li>
+                            <li>Data Structures</li>
+                            <li>Functions & Modules</li>
+                            <li>Simple Applications</li>
+                        </ul>
+                        <a href="#" class="btn" style="width: 100%; text-align: center;">Start Path</a>
+                    </div>
+                </div>
+                <div class="path-card">
+                    <div class="path-header">
+                        <h3>Data Fundamentals</h3>
+                    </div>
+                    <div class="path-body">
+                        <ul>
+                            <li>Data Analysis Basics</li>
+                            <li>Working with Spreadsheets</li>
+                            <li>Introduction to SQL</li>
+                            <li>Data Visualization</li>
+                        </ul>
+                        <a href="#" class="btn" style="width: 100%; text-align: center;">Start Path</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Editor Section -->
+    <section class="code-editor-section" id="editor">
+        <div class="container">
+            <div class="section-title">
+                <h2>Try Our Interactive Code Editor</h2>
+                <p>Write and run code directly in your browser - no setup required!</p>
+            </div>
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span>JavaScript Code Editor</span>
+                    <div class="editor-actions">
+                        <button id="run-btn">Run Code</button>
+                        <button id="reset-btn">Reset</button>
+                    </div>
+                </div>
+                <div class="editor-body">
+                    <textarea class="code-input" id="code-input" placeholder="Write your JavaScript code here...">
+// Welcome to the CodeCraft editor!
+// Try writing some JavaScript code below
+
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+// Call the function and display the result
+let message = greet("CodeCraft Learner");
+console.log(message);
+
+// You can also try simple calculations
+let a = 5;
+let b = 10;
+let sum = a + b;
+console.log("The sum of " + a + " and " + b + " is: " + sum);
+
+// Try creating your own code below!
+                    </textarea>
+                    <div class="output" id="output">
+                        <p>Output will appear here after running your code.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources" id="resources">
+        <div class="container">
+            <div class="section-title">
+                <h2>Additional Learning Resources</h2>
+                <p>Expand your knowledge with these helpful tools and references.</p>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📖</div>
+                    <h3>Cheat Sheets</h3>
+                    <p>Quick reference guides for HTML, CSS, JavaScript, and more.</p>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🎥</div>
+                    <h3>Video Tutorials</h3>
+                    <p>Step-by-step video guides for visual learners.</p>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">💡</div>
+                    <h3>Coding Challenges</h3>
+                    <p>Test your skills with fun, interactive challenges.</p>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🔗</div>
+                    <h3>Useful Links</h3>
+                    <p>Curated list of the best online resources for beginners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CodeCraft</h3>
+                    <p>Making coding accessible to everyone, regardless of background or experience.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#paths">Learning Paths</a></li>
+                        <li><a href="#editor">Code Editor</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Community Forum</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CodeCraft. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Code Editor Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const runBtn = document.getElementById('run-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const codeInput = document.getElementById('code-input');
+            const output = document.getElementById('output');
+            
+            // Run code button functionality
+            runBtn.addEventListener('click', function() {
+                try {
+                    // Clear previous output
+                    output.innerHTML = '';
+                    
+                    // Capture console.log output
+                    const originalLog = console.log;
+                    let logOutput = '';
+                    
+                    console.log = function(message) {
+                        logOutput += message + '<br>';
+                        originalLog.apply(console, arguments);
+                    };
+                    
+                    // Execute the code
+                    eval(codeInput.value);
+                    
+                    // Restore original console.log
+                    console.log = originalLog;
+                    
+                    // Display the output
+                    if (logOutput) {
+                        output.innerHTML = logOutput;
+                    } else {
+                        output.innerHTML = '<p>Code executed successfully. No output to display.</p>';
+                    }
+                } catch (error) {
+                    output.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+                }
+            });
+            
+            // Reset button functionality
+            resetBtn.addEventListener('click', function() {
+                codeInput.value = `// Welcome to the CodeCraft editor!
+// Try writing some JavaScript code below
+
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+// Call the function and display the result
+let message = greet("CodeCraft Learner");
+console.log(message);
+
+// You can also try simple calculations
+let a = 5;
+let b = 10;
+let sum = a + b;
+console.log("The sum of " + a + " and " + b + " is: " + sum);
+
+// Try creating your own code below!`;
+                output.innerHTML = '<p>Output will appear here after running your code.</p>';
+            });
+        });
+    </script>
+</body>
+</html>

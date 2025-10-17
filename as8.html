@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name | Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+    }
+
+    nav {
+      margin-top: 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+      font-size: 2rem;
+      border-bottom: 2px solid #ccc;
+      display: inline-block;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .skill {
+      background: #ecf0f1;
+      padding: 0.8rem 1.5rem;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .project {
+      background: #ffffff;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-left: 5px solid #3498db;
+      box-shadow: 0 0 5px rgba(0,0,0,0.05);
+    }
+
+    .project h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #2c3e50;
+      color: white;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      nav a {
+        display: block;
+        margin: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CHEGIREDDY SRAVANI</h1>
+    <p>Full Stack Developer | Backend & AI Enthusiast</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I'm a passionate developer with experience in building backend systems and integrating AI tools into real-world applications. I love solving problems with code, building efficient systems, and constantly exploring new technologies. My main stack includes Node.js, HTML, and various AI-powered tools.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <div class="skill">HTML</div>
+      <div class="skill">AI Tools</div>
+      <div class="skill">Backend Development</div>
+      <div class="skill">Node.js</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="project">
+      <h3>AI-Powered Chatbot</h3>
+      <p>Developed a chatbot using OpenAI's GPT API, integrated into a customer service platform. It handles real-time queries and supports context-based interactions.</p>
+    </div>
+
+    <div class="project">
+      <h3>Backend for E-commerce Platform</h3>
+      <p>Created scalable REST APIs with Node.js and Express for a shopping platform. Implemented JWT authentication, payment gateway integration, and MongoDB for data storage.</p>
+    </div>
+
+    <div class="project">
+      <h3>AI Tool Integration Dashboard</h3>
+      <p>Built a dashboard that connects various AI services like sentiment analysis, text summarization, and image recognition, using APIs and custom backend logic.</p>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2025 Your Name | Built with ❤️ and Node.js</p>
+  </footer>
+
+</body>
+</html>
